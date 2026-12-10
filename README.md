@@ -1,5 +1,3 @@
-eadOptimization parameters for denovo assembly of loci using the Denovo_map function in Stacks
-
 Purpose:
 
 This repository documents how to optimize the m, M and n parameters of Stacks denovo_map.pl, used for snp calling in RAD-seq datasets without a reference genome, and how to assemble a full dataset with the chosen values.
