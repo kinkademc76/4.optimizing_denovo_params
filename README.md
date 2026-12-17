@@ -12,10 +12,13 @@ Modules to load:
 
 module load intel/20.0
 module load stacks/2.59
+
 Input
+
 Demultiplexed paired-end reads that have been run through process_radtags and clone_filter (.1.fq.gz and .2.fq.gz).
 reduced_popmap.txt: a tab-delimited file with no header, one line per sample (sample name, then population). Sample names must match the read file names without the .1.fq.gz ending.
 stacks_param_combos1.0.txt: one row per run with columns m, M, n.
+
 Usage
 
 Step 1: Choose the optimization subset and make the popmap. Running every combination on a full dataset is impractical, so I optimized on about 20 individuals. I counted read pairs per individual, excluded those with fewer than 25% of the median, and chose a set covering the full sampling range and every sample set or sequencing batch. If you have few samples, use all of them.
@@ -33,7 +36,9 @@ sbatch extract_paris_metrics.sh
 Step 5: Plot metrics. This plots r80 loci, polymorphic loci, SNPs, mean coverage, and SNPs per locus across each parameter series. Set the input file to paris_metrics1.0.tsv. Run it in RStudio, or with Rscript, which saves the plots to Rplots.pdf.
 
 Rscript stacks_plots.R
+
 Output
+
 paris_metrics1.0.tsv: a tab-delimited table with one row per run, containing the number of assembled loci, r80 loci, polymorphic loci, SNPs, coverage (mean, sd, min, max), and the distribution of SNPs per locus.
 skipped_runs.txt: runs with missing or unreadable results.
 Plots of each metric across the m, M, and n series.
