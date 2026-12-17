@@ -17,13 +17,13 @@ Input
 
 Demultiplexed paired-end reads that have been run through process_radtags and clone_filter (.1.fq.gz and .2.fq.gz).
 reduced_popmap.txt: a tab-delimited file with no header, one line per sample (sample name, then population). Sample names must match the read file names without the .1.fq.gz ending.
-stacks_param_combos1.0.txt: one row per run with columns m, M, n.
+stacks_params_combos.txt: one row per run with columns m, M, n.
 
 Usage
 
 Step 1: Choose the optimization subset and make the popmap. Running every combination on a full dataset is impractical, so I optimized on about 20 individuals. I counted read pairs per individual, excluded those with fewer than 25% of the median, and chose a set covering the full sampling range and every sample set or sequencing batch. If you have few samples, use all of them.
 
-Step 2: Define the parameter combinations. Each row of stacks_param_combos1.0.txt gives one value each for m, M, and n. Following Paris et al. (2017), I varied one parameter at a time while holding the others constant: m from 2 to 6 (M=2, n=0), M from 0 to 12 (m=3, n=0), and n from 0 to 14 (m=3, M=2). I left out m=1 because it treats every read as an allele and keeps sequencing and PCR errors. I extended the M and n ranges past Paris et al. so highly polymorphic datasets have room to level off, and n covers M-1, M, and M+1 because the best n is usually within one of M.
+Step 2: Define the parameter combinations. Each row of stacks_params_combos.txt gives one value each for m, M, and n. Following Paris et al. (2017), I varied one parameter at a time while holding the others constant: m from 2 to 6 (M=2, n=0), M from 0 to 12 (m=3, n=0), and n from 0 to 14 (m=3, M=2). I left out m=1 because it treats every read as an allele and keeps sequencing and PCR errors. I extended the M and n ranges past Paris et al. so highly polymorphic datasets have room to level off, and n covers M-1, M, and M+1 because the best n is usually within one of M.
 
 Step 3: Run denovo_map.pl. This submits a SLURM job array with one task per row of the combos file. Each run uses the individuals in the popmap, keeps loci found in at least 80% of individuals (r80), and writes to its own folder (e.g. denovo_m3_M2_n1).
 
