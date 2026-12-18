@@ -1,6 +1,6 @@
 library(ggplot2)
 
-d <- read.delim("run_summary.tsv", fill = TRUE)   # your table
+d <- read.delim("paris_metrics.tsv", fill = TRUE)   # your table
 d <- d[complete.cases(d), ]
 
 series <- rbind(
