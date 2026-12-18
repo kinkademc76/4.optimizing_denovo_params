@@ -25,7 +25,7 @@ Step 1: Choose the optimization subset and make the popmap. Running every combin
 
 Step 2: Define the parameter combinations. Each row of stacks_param_combos.txt gives one value each for m, M, and n. Following Paris et al. (2017), I varied one parameter at a time while holding the others constant: m from 2 to 6 (M=2, n=0), M from 0 to 12 (m=3, n=0), and n from 0 to 14 (m=3, M=2). I left out m=1 because it treats every read as an allele and keeps sequencing and PCR errors. I extended the M and n ranges past Paris et al. so highly polymorphic datasets have room to level off, and n covers M-1, M, and M+1 because the best n is usually within one of M.
 
-Step 3: Run denovo_map.pl. This submits a SLURM job array with one task per row of the combos file. Each run uses the individuals in the popmap, keeps loci found in at least 80% of individuals (r80), and writes to its own folder (e.g. denovo_m3_M2_n1).
+Step 3: Run 4.optimizing_denovo_params1.0.sh. This submits a SLURM job array with one task per row of the combos file. Each run uses the individuals in the popmap, keeps loci found in at least 80% of individuals (r80), and writes to its own folder (e.g. denovo_m3_M2_n1).
 
 sbatch 4.optimizing_denovo_params1.0.sh
 
