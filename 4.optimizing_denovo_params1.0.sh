@@ -9,7 +9,7 @@
 #SBATCH --mail-user=kinkade.mcmurray@wsu.edu
 #SBATCH --output=/data/lab/storfer/contemp_dcopei/logs/optimizing_denovo_params1.0/optimizing_denovo_params_%A_%a.out
 #SBATCH --error=/data/lab/storfer/contemp_dcopei/logs/optimizing_denovo_params1.0/optimizing_denovo_params_%A_%a.err
-#SBATCH --array=1-23
+#SBATCH --array=1-33
 
 module load intel/20.0
 module load stacks/2.59
