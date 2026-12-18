@@ -11,7 +11,7 @@
 #SBATCH --error=/data/lab/storfer/contemp_dcopei/logs/extract_paris_metrics/%x_%j.err # Error file (stderr)
 #SBATCH --workdir=/data/lab/storfer/contemp_dcopei/4.denovo_optim
 
-cd /data/lab/storfer/contemp_dcopei/data/full_rad_data/4.denovo_optim/ || { echo "cd failed"; exit 1; }
+cd /data/lab/storfer/contemp_dcopei/data/full_rad_data/4.denovo_optim1.0/ || { echo "cd failed"; exit 1; }
 
 OUT=paris_metrics.tsv
 TMP=paris_metrics.tmp
