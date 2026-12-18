@@ -33,12 +33,12 @@ Step 4: Extract metrics. This reads the Stacks logs and summary statistics from 
 
 sbatch extract_paris_metrics.sh
 
-Step 5: Plot metrics. This plots r80 loci, polymorphic loci, SNPs, mean coverage, and SNPs per locus across each parameter series. Set the input file to paris_metrics1.0.tsv. Run it in RStudio, or with Rscript, which saves the plots to Rplots.pdf.
+Step 5: Plot metrics. This plots r80 loci, polymorphic loci, SNPs, mean coverage, and SNPs per locus across each parameter series. Set the input file to paris_metrics.tsv. Run it in RStudio, or with Rscript, which saves the plots to Rplots.pdf.
 
 Rscript stacks_plots.R
 
 Output
 
-paris_metrics1.0.tsv: a tab-delimited table with one row per run, containing the number of assembled loci, r80 loci, polymorphic loci, SNPs, coverage (mean, sd, min, max), and the distribution of SNPs per locus.
+paris_metrics.tsv: a tab-delimited table with one row per run, containing the number of assembled loci, r80 loci, polymorphic loci, SNPs, coverage (mean, sd, min, max), and the distribution of SNPs per locus.
 skipped_runs.txt: runs with missing or unreadable results.
 Plots of each metric across the m, M, and n series.
