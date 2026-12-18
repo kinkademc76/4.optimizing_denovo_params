@@ -17,7 +17,7 @@ Input
 
 Demultiplexed paired-end reads that have been run through process_radtags and clone_filter (.1.fq.gz and .2.fq.gz).
 reduced_popmap.txt: a tab-delimited file with no header, one line per sample (sample name, then population). Sample names must match the read file names without the .1.fq.gz ending.
-stacks_params_combos.txt: one row per run with columns m, M, n.
+stacks_param_combos.txt: one row per run with columns m, M, n.
 
 Usage
 
