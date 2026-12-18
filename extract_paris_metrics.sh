@@ -9,7 +9,7 @@
 #SBATCH --mail-user=kinkade.mcmurray@wsu.edu
 #SBATCH --output=/data/lab/storfer/contemp_dcopei/logs/extract_paris_metrics/%x_%j.out # Output file (stdout)
 #SBATCH --error=/data/lab/storfer/contemp_dcopei/logs/extract_paris_metrics/%x_%j.err # Error file (stderr)
-#SBATCH --workdir=/data/lab/storfer/contemp_dcopei/4.denovo_optim
+#SBATCH --workdir=/data/lab/storfer/contemp_dcopei/4.denovo_optim1.0
 
 cd /data/lab/storfer/contemp_dcopei/data/full_rad_data/4.denovo_optim1.0/ || { echo "cd failed"; exit 1; }
 
